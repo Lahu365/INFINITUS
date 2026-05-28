@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Infinitus: the AI-native marketing agency for B2B</title>
+<!--
+  BRAND TYPEFACE: TT Firs Text (Type Type Foundry).
+  This is a licensed font and is not available on free CDNs. Lahu
+  should self-host the .woff2 files on Webflow and add an @font-face
+  block here. Until then, Switzer (from Fontshare) loads as a close
+  fallback so the page still renders cleanly. The font-family stack
+  below already lists "TT Firs Text" first, so once the files are
+  wired up no further CSS changes are needed.
+-->
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@200,300,400,500,600,700,800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* ============================================================
+       INFINITUS BRAND TOKEN SYSTEM
+       Source: IMC Field Manual 2026, Chapter 03 (Color) + Chapter 04 (Type)
+       ============================================================ */
+
+    /* ----- Brand colors (Chapter 3.8) ----- */
+    --color-indigo-500:    #513FEF;  /* color.brand.primary */
+    --color-lavender-500:  #C288F8;  /* color.brand.secondary */
+    --color-orchid-500:    #F788F7;  /* color.brand.accent */
+    --color-amethyst-500:  #3E3183;  /* color.brand.deep */
+    --color-lilac-100:     #DDDBF4;  /* color.surface.muted */
+    --color-champagne-500: #FFF0CD;  /* color.surface.warm */
+
+    /* ----- Primary 5-step ramp, Electric Indigo (Chapter 3.5) ----- */
+    --color-indigo-100: #E8E3FE;
+    --color-indigo-300: #A89BF7;
+    --color-indigo-700: #31268F;
+    --color-indigo-900: #211A5F;
+
+    /* ----- Accent 5-step ramp, Orchid (Chapter 3.5) ----- */
+    --color-orchid-100: #FEE3FD;
+    --color-orchid-300: #FAB7FA;
+    --color-orchid-700: #94528C;
+    --color-orchid-900: #5E2F58;
+
+    /* ----- Neutral 9-step ramp (Chapter 3.5) ----- */
+    --color-neutral-50:  #FAFAFB;
+    --color-neutral-100: #EEEEF0;
+    --color-neutral-200: #D6D5DA;
+    --color-neutral-300: #B3B2B5;
+    --color-neutral-500: #808083;
+    --color-neutral-700: #4D4D51;
+    --color-neutral-800: #25222E;
+    --color-neutral-900: #15121F;
+    --color-neutral-950: #010007;  /* Near-black, primary surface */
+
+    /* ----- Semantic aliases ----- */
+    --bg:               var(--color-neutral-950);
+    --bg-soft:          var(--color-neutral-900);
+    --bg-card:          rgba(255, 255, 255, 0.03);
+    --bg-card-hover:    rgba(255, 255, 255, 0.05);
+
+    --text:             #F5F4FA;
+    --text-soft:        var(--color-neutral-300);
+    --text-muted:       var(--color-neutral-500);
+
+    --indigo:           var(--color-indigo-500);
+    --lavender:         var(--color-lavender-500);
+    --orchid:           var(--color-orchid-500);
+    --amethyst:         var(--color-amethyst-500);
+    --lilac:            var(--color-lilac-100);
+    --champagne:        var(--color-champagne-500);
+
+    --hairline:         rgba(221, 219, 244, 0.08);
+    --hairline-strong:  rgba(221, 219, 244, 0.16);
+    --hairline-brand:   rgba(81, 63, 239, 0.24);
+
+    /* ----- Signature gradient (Chapter 3.8) ----- */
+    --gradient-signature: linear-gradient(135deg, #513FEF 0%, #C288F8 50%, #F788F7 100%);
+
+    /* ============================================================
+       TYPE SCALE
+       6:5:4 heading hierarchy per Field Manual Chapter 4.
+       H1 : H2 : H3 = 6 : 5 : 4 exact.
+       ============================================================ */
+    --h1: clamp(48px, 7vw, 96px);     /* 6 unit */
+    --h2: clamp(40px, 5.83vw, 80px);  /* 5 unit, 80/96 = 0.833 */
+    --h3: clamp(32px, 4.67vw, 64px);  /* 4 unit, 64/96 = 0.667 */
+    --h4: clamp(20px, 1.6vw, 24px);   /* card/block titles, below the canonical hierarchy */
+    --display-sub: clamp(20px, 1.6vw, 24px);  /* subheadings, min 20px per brand spec */
+    --body-lg: clamp(18px, 1.2vw, 20px);
+    --body: 16px;
+    --small: 14px;
+    --eyebrow: 12px;  /* tracked +0.18em per Chapter 4 overline spec */
+
+    /* ----- Spacing on body type ----- */
+    --kerning-body: 0.03em;     /* 3% kerning for body below 30px, Chapter 4 spec */
+    --kerning-heading: -0.02em; /* -2% kerning on headings, Chapter 4 spec */
+    --kerning-light: 0.04em;    /* 4% kerning on Light-weight subheadings, Chapter 4 spec */
+    --line-body: 1.65;          /* body-size + 10pt, Chapter 4 spec for spacious layouts */
+    --measure: 65ch;            /* 16/1.5/65/400 rule */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'TT Firs Text', 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 400;
+    font-size: var(--body);
+    line-height: var(--line-body);
+    letter-spacing: var(--kerning-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Background atmosphere — soft brand-color radials in the corners
+     that bleed in beneath the starfield. Kept subtle (10-15% alpha)
+     because the starfield canvas above adds its own milky-way band;
+     this layer just stops the page from feeling pure black at the
+     edges and tints the deep space with brand identity. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at top left, rgba(81, 63, 239, 0.14) 0%, transparent 50%),
+      radial-gradient(ellipse at top right, rgba(194, 136, 248, 0.08) 0%, transparent 45%),
+      radial-gradient(ellipse at 40% 90%, rgba(62, 49, 131, 0.16) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ----- Typography utilities (Chapter 4) ----- */
+  h1, h2, h3 {
+    font-family: 'TT Firs Text', 'Switzer', sans-serif;
+    font-weight: 600;  /* Demibold equivalent — brand prefers Demibold */
+    letter-spacing: var(--kerning-heading);  /* -2% per brand spec */
+    line-height: 1.05;
+  }
+  h1 {
+    font-size: var(--h1);
+    font-weight: 700;  /* Bold for hero only */
+  }
+  h2 { font-size: var(--h2); }
+  h3 { font-size: var(--h3); }
+  h4 {
+    font-family: 'TT Firs Text', 'Switzer', sans-serif;
+    font-size: var(--h4);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  /* Subheading style per Chapter 4 — Light weight, italic option, 4% kerning */
+  .subheading {
+    font-size: var(--display-sub);
+    font-weight: 300;  /* Light */
+    letter-spacing: var(--kerning-light);  /* 4% */
+    line-height: 1.45;
+    color: var(--text-soft);
+  }
+
+  /* Eyebrow / overline per Chapter 4 */
+  .eyebrow {
+    font-size: var(--eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* Body paragraph default — enforce 65ch measure per Chapter 4 */
+  p {
+    max-width: var(--measure);
+  }
+
+  /* Signature gradient — Electric Indigo → Lavender → Orchid, 135deg
+     Source of truth: Field Manual Chapter 3.8
+     Brand discipline: reserved for "visual exclamation" moments only.
+     This page uses it three times: hero word, structural-advantage word,
+     final-CTA word. Everything else uses solid Lavender via .accent-text
+     (Lavender on near-black is the brand-approved 7.8:1 accent pairing;
+     Electric Indigo on near-black fails contrast as text). */
+  .gradient-text {
+    background: var(--gradient-signature);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Solid brand accent for text on near-black.
+     Per Chapter 3.6 approved-pairings matrix, Lavender Glow on near-black
+     is 7.8:1 (passes body). Electric Indigo on near-black is 2.7:1 and
+     is NOT APPROVED as text at any size. Lavender is the correct
+     accent color for solid text on dark surfaces. */
+  .accent-text { color: var(--lavender); }
+
+  /* Section spacing */
+  section { padding: 120px 0; position: relative; }
+  section.tight { padding: 80px 0; }
+
+  /* ---------- NAV ---------- */
+  nav.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(1, 0, 7, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  .logo .dot { color: var(--lavender); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: var(--small);
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ---------- BUTTONS ----------
+     Hover smoothness:
+       - Transitions are property-specific (NOT `all`) so the magnetic
+         JS effect on transform doesn't fight the CSS transition.
+       - Easing is cubic-bezier(0.22, 1, 0.36, 1) — the same smooth-out
+         curve used throughout the page for reveal transitions.
+       - Duration is 450ms which feels considered, not snappy.
+       - Primary hover adds a soft lavender glow shadow instead of a
+         hard color flash; the background still shifts toward lilac
+         but the shadow does the heavier lift on the "hover feedback"
+         signal so the change reads smooth rather than abrupt. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: var(--small);
+    font-weight: 500;
+    letter-spacing: var(--kerning-body);
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition:
+      background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: background-color, box-shadow;
+  }
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    box-shadow: 0 0 0 rgba(194, 136, 248, 0);
+  }
+  .btn-primary:hover {
+    background: var(--lilac);
+    box-shadow: 0 8px 32px rgba(194, 136, 248, 0.28);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: 0 0 0 rgba(194, 136, 248, 0);
+  }
+  .btn-secondary:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--lilac);
+    box-shadow: 0 8px 28px rgba(194, 136, 248, 0.12);
+  }
+  .btn-arrow {
+    font-size: 16px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 140px 0 120px;
+    text-align: left;
+    position: relative;
+  }
+  .hero-eyebrow {
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+  .hero h1 {
+    max-width: 1000px;
+    margin-bottom: 32px;
+  }
+  /* Hero subheading per Field Manual Chapter 4 subheading spec —
+     Light weight (300), 4% kerning, min 20px. */
+  .hero .sub {
+    font-size: var(--display-sub);
+    color: var(--text-soft);
+    max-width: 65ch;
+    margin-bottom: 48px;
+    line-height: 1.55;
+    font-weight: 300;
+    letter-spacing: var(--kerning-light);
+  }
+  .hero .sub strong {
+    color: var(--text);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- LOGO STRIP ---------- */
+  /* ---------- CLIENT TESTIMONIALS ---------- */
+  /* Was the "Teams shipping with Infinitus" logo strip; now a small,
+     low-key proof band. The section header is deliberately modest
+     (not a full --h2 hero) and the three quote cards sit compact by
+     default, expanding to reveal the full quote on hover. */
+  .testimonials {
+    border-top: 1px solid var(--hairline);
+    padding: 56px 0;
+  }
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 32px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .testimonials-header .eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  /* Modest header — overrides the big --h2 token. This is a proof
+     band, not a hero moment, so the headline stays small. */
+  .testimonials-header h2 {
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: start;   /* hovered card expands without stretching siblings */
+  }
+  .testimonial-card {
+    margin: 0;
+    padding: 22px 22px;
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    /* Frosted dark glass — same material as every card on the page. */
+    background: rgba(1, 0, 7, 0.45);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--hairline-strong);
+    background: rgba(1, 0, 7, 0.62);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+  .testimonial-quote {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-soft);
+    margin: 0;
+    letter-spacing: -0.005em;
+    /* Compact by default: clamp the quote to ~3 lines, then expand
+       to the full height on hover. max-height animates smoothly;
+       the value just needs to comfortably exceed the longest quote. */
+    max-height: 4.6em;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.4s ease;
+  }
+  .testimonial-card:hover .testimonial-quote {
+    max-height: 28em;
+    color: var(--text);
+  }
+  .testimonial-quote::before {
+    content: '\201C';   /* leading curly quote in brand lavender */
+    color: var(--lavender);
+    font-size: 30px;
+    line-height: 0;
+    font-weight: 700;
+    margin-right: 4px;
+    vertical-align: -0.28em;
+  }
+  .testimonial-attr {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
+  }
+  .testimonial-name {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .testimonial-company {
+    color: var(--lavender);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 860px) {
+    .testimonials-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+  }
+  .placeholder-note {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 20px;
+  }
+
+  /* (HOW WE ENGAGE section removed — was the "Take what fits" thesis row) */
+
+  /* ---------- PILLARS (pinned horizontal carousel) ---------- */
+
+  /* The "premium agency" scroll-locked pattern. Architecture:
+       .pillars-pin          relative wrapper, no special role
+         .pillars-pin-runway 300vh tall, provides scroll room
+           .pillars-pin-stage  position: sticky; top: 0; height: 100vh.
+                               Stays pinned for ~200vh of scroll.
+             .container        the headline cluster (in flow inside stage)
+             .pillars-track-viewport  full-bleed, overflow hidden
+               .pillars-track  flex row of cards, gets translated
+                               horizontally via JS based on scroll
+                               progress through the 300vh runway.
+     Cards translate from 0 -> -128vw as user scrolls through the
+     pin runway, bringing Card 1 -> Card 2 -> Card 3 into the
+     viewport's central position one at a time. */
+  .pillars-pin-runway {
+    /* 300vh of vertical scroll. The sticky stage inside pins for
+       (300 - 100) = 200vh of that, which is the carousel runway. */
+    min-height: 300vh;
+    position: relative;
+  }
+  .pillars-pin-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* Anchor headline at the top (below the nav), card track flows
+       below it. With justify-content: center, overflow clipped at
+       BOTH ends — losing the headline AND the bottom of the card.
+       Top-anchored layout preserves the headline as a reliable
+       anchor; if a card extends past the viewport bottom on a short
+       screen, the user still sees the section title. */
+    justify-content: flex-start;
+    padding-top: 64px;
+    padding-bottom: 32px;
+    gap: 32px;
+  }
+
+  /* The headline cluster lives inside the pinned stage at the top.
+     During the pin, the headline stays visible while the card track
+     translates horizontally beneath it. The same "02 / SERVICES"
+     editorial marker as before. */
+  /* Pillars headline mirrors the .why-header layout (the "Built for
+     the AI era of B2B" section): a 2-column grid with the eyebrow +
+     H2 on the left, intro paragraph on the right, both bottom-
+     aligned. This is also the layout pattern used elsewhere on the
+     page, so the pillars section reads as part of the same system
+     instead of feeling like a different page.
+
+     The flex-shrink: 0 keeps the headline at its natural height when
+     it lives inside the pinned stage's flex column (it must not
+     compress when the carousel needs vertical room below). */
+  .pillars-headline {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: end;
+    flex-shrink: 0;
+  }
+  .pillars-headline-lead { /* left column: eyebrow + H2 */ }
+  .pillars-headline h2 {
+    font-size: clamp(44px, 6.2vw, 88px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    max-width: 14ch;  /* matches .why-header h2 — keeps H2 in the left column */
+    margin: 0;
+  }
+  .pillars-headline p {
+    font-size: var(--body-lg);
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .pillars-headline-lead .eyebrow {
+    /* Standard .eyebrow type (brand sans, uppercase, tracked) — same
+       as "The structural advantage" and "Who this is for". Spaced
+       above the H2 like the other section eyebrows. */
+    display: inline-block;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 900px) {
+    .pillars-headline { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  }
+
+  /* Track viewport: full-bleed, clips the horizontally translating
+     track. Sits BELOW the headline within the pinned stage. */
+  .pillars-track-viewport {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);  /* break out of container */
+    overflow: hidden;
+  }
+  .pillars-track {
+    display: flex;
+    gap: 4vw;
+    /* Padding pushes Card 1 inward from the viewport edge so it
+       reads as "framed" not "edge-aligned" at the start position. */
+    padding-left: 16vw;
+    padding-right: 16vw;
+    will-change: transform;
+    transition: transform 0.06s linear;
+    /* The JS scroll handler writes translateX inline; this fast
+       transition smooths frame-to-frame jitter without adding lag. */
+  }
+
+  /* Horizontal cards. 60vw wide so two cards almost fit at once
+     (Card 1 mostly visible, Card 2 peeking), giving the user a
+     sense of "more to come" before they scroll. The whole card is
+     an <a> — every pillar is fully clickable. The frosted dark
+     treatment matches the vertical-stack version. */
+  .pillar-card-h {
+    flex: 0 0 60vw;
+    max-width: 880px;
+    background: rgba(1, 0, 7, 0.45);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid var(--hairline);
+    border-radius: 24px;
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Inactive cards dim slightly. The .is-active class is added
+       by JS to whichever card matches the current scroll position. */
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  .pillar-card-h.is-active {
+    opacity: 1;
+    transform: scale(1);
+    border-color: var(--hairline-strong);
+  }
+  .pillar-card-h:hover {
+    opacity: 1;
+    border-color: var(--hairline-strong);
+    background: rgba(1, 0, 7, 0.6);
+  }
+  .pillar-card-h:hover .pillar-foot .arrow {
+    transform: translateX(4px);
+  }
+
+  .pillar-card-h .pillar-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 16px;
+  }
+  .pillar-card-h .pillar-name {
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .pillar-card-h .pillar-tagline {
+    /* Lavender bold treatment matches the .ai-block-tagline and the
+       crosscut "we run the stack." pattern. Same tagline language
+       across every card system on the page: white heading on top,
+       brand-accent punchline below. */
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--lavender);
+    margin: 0 0 20px;
+    max-width: none;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  /* Services as a single horizontal line with dot separators - the
+     compact pattern from the original vertical card design. Saves
+     ~120px of vertical space vs. the per-line list-with-dividers
+     style, which is what was forcing cards to clip at the bottom. */
+  .pillar-card-h .pillar-services-h {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+  .pillar-card-h .pillar-services-h li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .pillar-card-h .pillar-services-h li + li::before {
+    content: '·';
+    color: var(--text-muted);
+    margin-right: 16px;
+  }
+  /* Footer CTA — visual indicator that the card is clickable. The
+     <a> wrapping the whole card carries the actual click target;
+     this span is purely visual reinforcement. */
+  .pillar-card-h .pillar-foot {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--lavender);
+    font-size: 14px;
+    font-weight: 500;
+    align-self: flex-start;
+    margin-top: auto;  /* pushes CTA to the bottom of the card */
+    padding-top: 8px;
+  }
+  .pillar-card-h .pillar-foot .arrow {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Mobile fallback: drop the pin entirely, stack cards vertically,
+     swap the horizontal-card styling for the vertical-card padding.
+     The pin pattern doesn't translate to small touch screens — users
+     expect to scroll vertically and see content stack, not get
+     trapped in a horizontal carousel. */
+  @media (max-width: 900px) {
+    .pillars-pin-runway { min-height: auto; }
+    .pillars-pin-stage {
+      position: static;
+      height: auto;
+      overflow: visible;
+      gap: 32px;
+    }
+    .pillars-track-viewport {
+      width: auto;
+      margin-left: 0;
+      overflow: visible;
+    }
+    .pillars-track {
+      flex-direction: column;
+      gap: 16px;
+      padding: 0;
+      transform: none !important;  /* override JS transform */
+    }
+    .pillar-card-h {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: none;
+      min-height: auto;
+      padding: 28px 24px;
+      opacity: 1;
+      transform: none;
+    }
+    .pillar-card-h .pillar-name { font-size: clamp(26px, 6vw, 34px); }
+  }
+
+  /* ---------- AI-NATIVE STRUCTURAL ADVANTAGE ---------- */
+  .ai-native {
+    background: linear-gradient(180deg, transparent 0%, rgba(81, 63, 239, 0.04) 50%, transparent 100%);
+  }
+  .ai-native-header {
+    text-align: center;
+    margin-bottom: 80px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ai-native-header .eyebrow { margin-bottom: 20px; display: inline-block; }
+  .ai-native-header h2 { margin-bottom: 24px; }
+  .ai-native-header .subhead {
+    font-size: var(--body-lg);
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+
+  .ai-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .ai-block {
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    padding: 36px 32px;
+    /* Frosted dark glass — same treatment as the pillar cards so all
+       cards across the page read as the same material against the
+       orb. The barely-visible rgba(255,255,255,0.03) was letting the
+       orb show through and undermining text legibility. */
+    background: rgba(1, 0, 7, 0.45);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ai-block:hover {
+    transform: translateY(-6px);
+    border-color: var(--lilac);
+    background: rgba(1, 0, 7, 0.62);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5),
+                0 8px 30px rgba(194, 136, 248, 0.16);
+  }
+  /* Tagline under the ai-block heading — lavender accent, same weight
+     as the heading above. This matches the crosscut H4 pattern where
+     "Across all three:" sits in white and "we run the stack." drops
+     below in lavender. The two-line treatment reads as one statement
+     with two voices: the category name (neutral) and the punchline
+     (brand-accented). */
+  .ai-block-tagline {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--lavender);
+    margin: 0 0 18px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .ai-block h4 {
+    margin-bottom: 16px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 20px;
+  }
+  .ai-block h4 .accent {
+    color: var(--lavender);
+  }
+  .ai-block p {
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .ai-block p code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 13px;
+    background: rgba(81, 63, 239, 0.12);
+    color: var(--lilac);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .ai-crosscut {
+    border: 1px solid var(--hairline-strong);
+    border-radius: 20px;
+    padding: 36px 44px;
+    /* Frosted dark glass — same material as the .ai-block cards above
+       it, so the whole AI-native row reads as one card system. The
+       stronger border (hairline-strong vs hairline) is what still
+       marks this as the "feature" panel of the row. */
+    background: rgba(1, 0, 7, 0.45);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    margin-bottom: 32px;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Vertical stack: H4 spans the full width, paragraph sits below.
+       Was a 2-col grid before; the headline got cramped in a narrow
+       12ch left column, so now it extends horizontally and the line
+       break inside the H4 controls the two-line treatment. */
+  }
+  .ai-crosscut:hover {
+    transform: translateY(-6px);
+    border-color: var(--lilac);
+    background: rgba(1, 0, 7, 0.62);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5),
+                0 8px 30px rgba(194, 136, 248, 0.16);
+  }
+  .ai-crosscut h4 {
+    font-size: clamp(24px, 2.6vw, 32px);
+    margin-bottom: 16px;
+    max-width: none;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .ai-crosscut h4 > span {
+    /* Drop "we run the stack." onto its own line beneath
+       "Across all three:" */
+    display: block;
+  }
+  .ai-crosscut p {
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: var(--line-body);
+    margin-bottom: 0;
+    max-width: var(--measure);
+  }
+  @media (max-width: 900px) {
+    .ai-crosscut { padding: 28px; }
+  }
+
+  .ai-bottom-line {
+    text-align: center;
+    margin-top: 48px;
+    padding: 0 32px;
+    font-size: 20px;
+    color: var(--text);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ai-bottom-line .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .ai-pillars { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- FOUNDER QUOTE ---------- */
+  .founder {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .founder blockquote {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  .founder blockquote::before {
+    content: '"';
+    color: var(--lavender);
+    font-size: 1.5em;
+    line-height: 0;
+    vertical-align: -0.2em;
+    margin-right: 0.1em;
+  }
+  .founder-meta {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .founder-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .founder-creds {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    max-width: 600px;
+  }
+
+  /* ---------- WHY PICK US ---------- */
+  .why-header {
+    margin-bottom: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .why-header h2 { max-width: 14ch; }
+  .why-header p {
+    font-size: var(--body-lg);
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+  .why-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .why-item {
+    padding: 36px 32px;
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    /* Frosted dark glass — same treatment as the pillar cards. The
+       why-pick-us section sits with the orb directly behind it; this
+       backdrop gives text-readable contrast without hiding the orb. */
+    background: rgba(1, 0, 7, 0.45);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    align-items: start;
+    transition: all 0.3s ease;
+  }
+  .why-item:hover {
+    border-color: var(--hairline-strong);
+    background: rgba(1, 0, 7, 0.6);
+  }
+  .why-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--lavender);
+    letter-spacing: -0.02em;
+  }
+  .why-item h4 {
+    margin-bottom: 8px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .why-item p {
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .why-header { grid-template-columns: 1fr; gap: 32px; }
+    .why-list { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- WHO THIS IS FOR ---------- */
+  .audience-header {
+    margin-bottom: 64px;
+    /* Left-aligned, matching the pillars and why-pick-us headers.
+       Was centered with auto margins before. */
+  }
+  .audience-header h2 {
+    margin-bottom: 16px;
+    max-width: 20ch;  /* wraps "Three entry points." / "One standard." like the pillars H2 */
+  }
+  .audience-header p {
+    color: var(--text-soft);
+    font-size: var(--body-lg);
+    max-width: var(--measure);
+  }
+  .audiences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .audience-card {
+    padding: 40px 32px;
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    /* Frosted dark glass — same treatment as the pillar cards so all
+       cards across the page read as the same material against the orb. */
+    background: rgba(1, 0, 7, 0.45);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .audience-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--lilac);
+    background: rgba(1, 0, 7, 0.62);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5),
+                0 8px 30px rgba(194, 136, 248, 0.16);
+  }
+  .audience-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--lavender);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .audience-card h4 {
+    font-size: 22px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .audience-card p {
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .audience-entry {
+    border-top: 1px solid var(--hairline);
+    padding-top: 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .audience-entry strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .audiences { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- PROOF placeholder ---------- */
+  /* ---------- FINAL CTA ---------- */
+  /* Final CTA — Chapter 3.8 signature-gradient territory.
+     Per brand spec, gradients must not sit directly behind body text.
+     We push chromatic highlights to the corners; the centre stays dark
+     so the body paragraph and CTAs read on a stable surface. */
+  .final-cta {
+    text-align: center;
+    position: relative;
+    padding: 160px 32px;
+    border-radius: 32px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 10%, rgba(81, 63, 239, 0.32) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 45% at 90% 90%, rgba(247, 136, 247, 0.16) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 90% 10%, rgba(62, 49, 131, 0.20) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 10% 90%, rgba(194, 136, 248, 0.14) 0%, transparent 70%),
+      var(--bg-soft);
+    border: 1px solid var(--hairline-strong);
+  }
+  /* Soft mask in the centre so body text sits on a stable surface, not a gradient field */
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 45% 60% at 50% 50%, rgba(10, 8, 20, 0.65) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .final-cta > * { position: relative; z-index: 1; }
+
+  .final-cta h2 {
+    margin-bottom: 28px;
+    max-width: 14ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .final-cta p {
+    color: var(--text);
+    font-size: var(--body-lg);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.55;
+    letter-spacing: var(--kerning-light);
+  }
+  .final-cta-ctas {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 80px 0 40px;
+    border-top: 1px solid var(--hairline);
+    color: var(--text-muted);
+  }
+  .footer-brand-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .footer-brand-row .logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .footer-brand-row p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0;
+  }
+  .footer-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 64px;
+    margin-bottom: 56px;
+    align-items: start;
+  }
+
+  .ask-ai-block {
+    padding-right: 16px;
+  }
+  .ask-ai-heading {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-soft);
+    font-weight: 500;
+    margin: 0 0 22px;
+    max-width: none;
+  }
+  .ask-ai-icons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ask-ai-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    flex-shrink: 0;
+  }
+  .ask-ai-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    filter: brightness(1.08);
+  }
+  .ask-ai-claude     { background: #D97757; }
+  .ask-ai-chatgpt    { background: #FFFFFF; }
+  .ask-ai-perplexity { background: #FFFFFF; }
+  .ask-ai-gemini     { background: #FFFFFF; }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-bottom: 0;
+  }
+  .footer-col h5 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text);
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    margin-bottom: 10px;
+  }
+  .footer-col a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+  }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--hairline);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .footer-brand-row { grid-template-columns: 1fr; gap: 16px; }
+    .footer-body {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .footer-cols { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .footer-cols { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* Reveal on scroll - subtle */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============================================================
+     STARFIELD
+     A 2D canvas painted once with a layered star field plus a
+     subtle brand-purple "milky-way" band. Static (no scroll
+     parallax) because the orb's scripted journey is the main
+     motion event on this page; adding another moving layer
+     would compete for the visitor's eye.
+
+     Sits at z 0, above body::before but below the orb.
+     pointer-events:none so it never intercepts mouse events
+     destined for the orb's window-level mousemove listener.
+     ============================================================ */
+  #starfield {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+  }
+
+  /* ============================================================
+     FOOTER MARK
+     The destination of the orb's journey. Sits as the LAST element
+     in the footer's document flow, so it lives at the absolute
+     bottom of the page. When the user scrolls to the end, the
+     mark is at the bottom of their viewport - genuinely the
+     bottom of the page, not floating above the footer content.
+
+     The orb's scroll handler reads this element's actual screen
+     position via getBoundingClientRect and steers the orb's
+     final y-target toward it, so the orb visibly falls INTO this
+     position as the user scrolls the last 15% of the page.
+
+     Initial state: invisible, scaled down, slightly rotated -
+     so the scroll-driven reveal carries a hint of motion that
+     mirrors the orb's settling, rather than a flat pop-in.
+
+     filter:drop-shadow gives the mark the indigo halo the orb
+     was wearing, so it reads as the orb's resting state rather
+     than a separate icon appearing out of nowhere.
+     ============================================================ */
+  #footer-mark-stage {
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 64px auto 0;
+    opacity: 0;
+    transform: scale(0.55) rotate(-8deg);
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 24px rgba(81, 63, 239, 0.55))
+            drop-shadow(0 0 52px rgba(194, 136, 248, 0.22));
+    will-change: opacity, transform;
+  }
+  #footer-mark-stage .footer-mark {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  @media (max-width: 560px) {
+    #footer-mark-stage {
+      width: 140px;
+      height: 140px;
+      margin-top: 48px;
+    }
+  }
+
+  /* ============================================================
+     ORB + MOTION ADDITIONS
+     The orb is a fixed-position 3D canvas that travels through
+     the page on a scripted scroll journey (see keyframes in JS).
+     pointer-events:none so it never blocks content clicks; mouse
+     events feed the orb through window listeners, not this div.
+     ============================================================ */
+  #orb-stage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 95vh;            /* sphere-shaped, sized to viewport height */
+    height: 95vh;
+    max-width: 90vw;
+    max-height: 90vw;
+    margin-left: -47.5vh;
+    margin-top: -47.5vh;
+    z-index: 1;             /* above starfield, below sections */
+    pointer-events: none;
+    will-change: transform, opacity;
+    transform-origin: 50% 50%;
+  }
+  #orb-stage canvas { display: block; }
+
+  /* Allow nav, hero text, and all sections to layer on top of orb */
+  nav.site-nav { z-index: 100; }
+  .container { z-index: 3; }
+
+  /* Hero gets a measure-controlled max-width so the orb has air
+     on the right during the hero. Slightly more permissive than
+     before since the orb starts smaller and moves around. */
+  .hero .container > * { max-width: 680px; }
+  @media (min-width: 1280px) {
+    .hero .container > * { max-width: 760px; }
+  }
+
+  /* Sections sit above the orb in the layer stack so content reads
+     in front of the orb, but no dark overlay - removed in v12
+     because the gradient (transparent -> 85% near-black) was visibly
+     swallowing the orb at the bottom of every section, especially
+     on tall sections like the 300vh pinned pillars carousel.
+     Text legibility is handled at the element level now: pillar
+     cards have their own frosted dark backdrops, and the orb's
+     natural opacity in the journey is tuned to stay out of the way
+     of important reading zones. */
+  section, header.hero, footer { position: relative; z-index: 2; }
+
+  /* ============================================================
+     SCROLL REVEAL: applied via JS through the [reveal] attribute.
+     ============================================================ */
+  [reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  [reveal].is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [reveal-stagger] > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [reveal-stagger].is-in > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============================================================
+     SPLIT TEXT REVEAL PATTERNS
+     Three vocabularies, all using the masked-inner-span trick:
+       data-split-words   - words slide up from below, sequential
+       data-split-chars   - characters drop in from above, random order
+       data-split-lines   - lines reveal from below, random order
+     The masked outer span clips the moving inner span so reveals
+     read as "the type is being typeset," not "letters fly in."
+     ============================================================ */
+  .split-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    line-height: 1.05;
+  }
+  .split-mask--line {
+    /* Lines need a slightly taller mask box so descenders (g, p, y) clear.
+       Trade-off: a tiny visible gap above ascenders, which is invisible
+       in practice on body copy. */
+    line-height: 1.15;
+    padding-bottom: 0.05em;
+  }
+
+  /* Word slide-up from below — the original behaviour, kept for paragraphs. */
+  .split-word {
+    display: inline-block;
+    transform: translateY(101%);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .is-in .split-word { transform: translateY(0); }
+
+  /* Character drop-from-above - offbrand's hero signature.
+     Letters sit ABOVE their box (negative Y) before reveal so they
+     visibly fall INTO the line rather than rise up from below. */
+  .split-char {
+    display: inline-block;
+    transform: translateY(-101%);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .is-in .split-char { transform: translateY(0); }
+
+  /* When split-chars are inside a .gradient-text container, the wrapping
+     destroys the parent's text-clipped gradient (each inner span doesn't
+     inherit background-clip and -webkit-background-clip). We re-apply
+     the gradient styles HERE so each character paints its own gradient.
+     Without this, characters inside .gradient-text render as transparent
+     (because they DO inherit -webkit-text-fill-color: transparent) and
+     appear invisible. */
+  .gradient-text .split-char {
+    background: var(--gradient-signature);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Word container for character-split text.
+     Wraps a whole word (no whitespace inside) as inline-block with
+     white-space: nowrap. Without this, each character becomes its own
+     inline-block and the browser will break the line BETWEEN any two
+     characters, producing "ma / rketing" or "standa / rd". The word
+     wrapper makes the word atomic for line breaking while still
+     letting each character animate independently. */
+  .split-char-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  /* Line slide-up from below - for paragraphs.
+     Lines are split AFTER the browser has wrapped the text, so the
+     break points match what the visitor actually reads. */
+  .split-line {
+    display: block;
+    transform: translateY(101%);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .is-in .split-line { transform: translateY(0); }
+
+  /* ============================================================
+     FLANKING ELEMENTS
+     The hh-tb pattern: small decorative text labels that flank
+     the hero headline, sliding in from off-screen-outside.
+     Use sparingly - these are framing devices, not content.
+     ============================================================ */
+  .hero-flank {
+    opacity: 0;
+    transition:
+      opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
+      transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+    will-change: opacity, transform;
+  }
+  .hero-flank--right { transform: translateX(5em); }
+  .hero-flank--left  { transform: translateX(-5em); }
+  .is-in .hero-flank { opacity: 1; transform: translateX(0); }
+
+  .hero-frame {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+  .hero-index {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.7;
+    text-transform: uppercase;
+    border-left: 1px solid var(--hairline);
+    padding-left: 20px;
+  }
+  .hero-index .accent { color: var(--lavender); }
+  @media (max-width: 700px) {
+    .hero-frame { grid-template-columns: 1fr; }
+    .hero-index { display: none; }
+  }
+
+  /* ============================================================
+     HOVER-DIM LIST
+     The about-page sticky-menu pattern. Default opacity 0.55 on
+     every row in a group, hover one to brighten it and dim the
+     rest. The .is-current class keeps a row bright by default
+     (useful for "the one matching the current scroll section").
+     Works without JS - the dim effect just won't trigger.
+     ============================================================ */
+  [data-hover-dim-group] [data-hover-dim-item] {
+    opacity: 0.55;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-hover-dim-group] [data-hover-dim-item].is-current {
+    opacity: 1;
+  }
+  [data-hover-dim-group]:hover [data-hover-dim-item] {
+    opacity: 0.4;
+  }
+  [data-hover-dim-group] [data-hover-dim-item]:hover {
+    opacity: 1;
+  }
+
+  /* ============================================================
+     ROTATING CIRCULAR TEXT
+     Offbrand's .abt-anim-text-rotator. A small SVG-based decoration
+     that spins continuously, with speed modulated by scroll
+     velocity (handled in JS). Position absolutely near a heading.
+     ============================================================ */
+  .rotator {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .rotator svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: rotator-spin var(--rotator-duration, 28s) linear infinite;
+  }
+  .rotator-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lavender);
+    box-shadow: 0 0 12px var(--lavender);
+  }
+  .rotator text {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    fill: var(--text-soft);
+    text-transform: uppercase;
+  }
+  @keyframes rotator-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Lenis recommended setup */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  .lenis.lenis-smooth iframe { pointer-events: none; }
+
+  /* Scroll velocity readout (top-right HUD, optional debug aid).
+     Keep it on for now; comment out the .scroll-hud rule to hide. */
+  .scroll-hud {
+    position: fixed;
+    top: 88px;
+    right: 32px;
+    z-index: 90;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(221, 219, 244, 0.4);
+    pointer-events: none;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .scroll-hud .label { color: rgba(221, 219, 244, 0.25); }
+  .scroll-hud .value { color: var(--lavender); }
+
+</style>
+</head>
+<body>
+
+<!-- Starfield: procedurally drawn 2D canvas painted once on load and once
+     per debounced resize. Sits between body::before (the soft brand-color
+     nebula radials) and the orb canvas, so the layered depth reads:
+        deepest:   near-black base color
+        layer 1:   indigo/lavender/amethyst nebula radials  (body::before)
+        layer 2:   milky-way band + 600+ stars              (#starfield)
+        layer 3:   the orb itself                           (#orb-stage)
+        layer 4+:  nav, hero, sections                      (content)
+     Stars are intentionally cool (white-blue) to contrast with the orb's
+     warm-purple body and champagne highlight, so the two don't fight. -->
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<!-- 3D orb stage. Fixed-position canvas that sits behind the hero text
+     and drifts / fades as the user scrolls. Initialized by /motion/. -->
+<div id="orb-stage" aria-hidden="true"></div>
+
+<!-- Scroll HUD (lightweight diagnostic readout, brand-aligned) -->
+<aside class="scroll-hud" aria-hidden="true">
+  <div><span class="label">SCROLL</span> <span class="value" id="hudScroll">0%</span></div>
+  <div><span class="label">VELOCITY</span> <span class="value" id="hudVel">0.00</span></div>
+</aside>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="container nav-inner">
+    <a href="/" class="logo" aria-label="Infinitus, home">INFINITUS<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <a href="/about">About</a>
+      <a href="#cta" class="btn btn-primary">Book a call <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-frame">
+      <span class="eyebrow hero-eyebrow hero-flank hero-flank--left">Infinitus Management Consulting</span>
+      <div class="hero-index hero-flank hero-flank--right">
+        EST. <span class="accent">2026</span><br />
+        B2B · AI-NATIVE<br />
+        <span class="accent">FILE</span> 01 / HOME
+      </div>
+    </div>
+    <h1 data-split-chars>The <span class="gradient-text">AI-native</span> marketing agency for B2B.</h1>
+    <p class="sub" data-split-lines>Full-stack execution across brand, demand, and operations. <strong>Built faster. Proven on pipeline. Taught to grow.</strong></p>
+    <div class="hero-ctas" reveal>
+      <a href="#cta" class="btn btn-primary">Book a discovery call <span class="btn-arrow">→</span></a>
+      <a href="/work" class="btn btn-secondary">See the work</a>
+    </div>
+  </div>
+</header>
+
+<!-- WHAT WE DO -->
+<!-- Pinned horizontal carousel. Outer wrapper is 300vh tall, inner
+     stage is sticky 100vh. As user scrolls through the outer wrapper,
+     the inner stage stays pinned and the horizontal card track
+     translates left, bringing each pillar into the viewport center
+     in sequence. JS scroll handler drives the translateX. -->
+<section reveal id="what-we-do" class="pillars-pin">
+  <div class="pillars-pin-runway" data-pillars-runway>
+    <div class="pillars-pin-stage">
+      <div class="container">
+        <div class="pillars-headline">
+          <div class="pillars-headline-lead">
+            <span class="eyebrow">Services</span>
+            <h2 data-split-chars>Three pillars. <span class="accent-text">One system.</span></h2>
+          </div>
+          <p data-split-lines>We cover the entire marketing function. Most clients start in one pillar and grow into the others. Every deliverable feeds the next: brand into web, web into demand, demand into the operations that prove what worked.</p>
+        </div>
+      </div>
+
+      <div class="pillars-track-viewport">
+        <div class="pillars-track" data-pillars-track>
+          <a href="#" class="pillar-card-h" data-pillar-card="0">
+            <div class="pillar-num">Pillar 01</div>
+            <h3 class="pillar-name">Brand &amp; Creative</h3>
+            <p class="pillar-tagline">The asset base.</p>
+            <ul class="pillar-services-h">
+              <li>Brand Identity</li>
+              <li>Brand System</li>
+              <li>Web Design</li>
+              <li>Copywriting</li>
+            </ul>
+            <span class="pillar-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="#" class="pillar-card-h" data-pillar-card="1">
+            <div class="pillar-num">Pillar 02</div>
+            <h3 class="pillar-name">Demand &amp; Growth</h3>
+            <p class="pillar-tagline">The engine.</p>
+            <ul class="pillar-services-h">
+              <li>Demand Generation</li>
+              <li>Content &amp; Paid Media</li>
+              <li>SEO · GEO · AEO</li>
+              <li>Social &amp; Campaign Ops</li>
+            </ul>
+            <span class="pillar-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="#" class="pillar-card-h" data-pillar-card="2">
+            <div class="pillar-num">Pillar 03</div>
+            <h3 class="pillar-name">Marketing Infrastructure</h3>
+            <p class="pillar-tagline">The operating system.</p>
+            <ul class="pillar-services-h">
+              <li>AI Readiness Assessment</li>
+              <li>Marketing Operations</li>
+              <li>Revenue Operations</li>
+              <li>Agent-Enabled Workflows</li>
+            </ul>
+            <span class="pillar-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI-NATIVE ACROSS EVERY PILLAR -->
+<section reveal id="ai-native" class="ai-native">
+  <div class="container">
+    <div class="ai-native-header">
+      <span class="eyebrow">The structural advantage</span>
+      <h2 data-split-chars>AI-native across <span class="gradient-text">every pillar</span>.</h2>
+      <p class="subhead" data-split-lines>Most agencies use AI tools. We build AI-native systems your team and your agents both run on.</p>
+    </div>
+
+    <div class="ai-pillars">
+      <div class="ai-block">
+        <h4>Brand &amp; Creative</h4>
+        <p class="ai-block-tagline">Logo to website.</p>
+        <p>Logos, brand systems, websites, copywriting. Built to a production standard. Every asset ships agent-ready by default: design tokens, brand-context files, <code>AGENTS.md</code>, <code>DESIGN.md</code>, an MCP server, a pre-configured Claude Project. <strong style="color: var(--text);">Use the AI layer when you want. It does not gate the work.</strong></p>
+      </div>
+
+      <div class="ai-block">
+        <h4>Demand &amp; Growth</h4>
+        <p class="ai-block-tagline">Pipeline, not impressions.</p>
+        <p>Demand and content programs run against pipeline targets, across paid, content, ABM, and SEO, AEO, and GEO as named services. Brand-voice-trained models keep content on-spec. <strong style="color: var(--text);">Positioning, messaging, and analyst relations grounded in analyst foundations.</strong></p>
+      </div>
+
+      <div class="ai-block">
+        <h4>Marketing Infrastructure</h4>
+        <p class="ai-block-tagline">Operations that run themselves.</p>
+        <p>Lead routing, data hygiene, propensity scoring, forecasting, attribution: all execute as agents. AI readiness assessments size the build to your actual maturity. <strong style="color: var(--text);">Your team of three runs like a team of fifteen, without the burn.</strong></p>
+      </div>
+    </div>
+
+    <div class="ai-crosscut">
+      <h4>Across all three: <span class="accent-text">we run the stack.</span></h4>
+      <p>Most marketing teams pay for tools they cannot configure or integrate. The stack grew. The team did not. We operate your marketing stack as a service: HubSpot, Salesforce, Marketo, Demandbase, Bombora, Clay, HockeyStack, and the AI agents that connect them. <strong style="color: var(--text);">You stop managing vendor sprawl. We stop pretending AI works in silos.</strong></p>
+    </div>
+
+    <div class="ai-bottom-line">
+      <div class="label">Bottom line</div>
+      One source of truth for humans, AI agents, and your tools. Output stays on-brand across every channel because the system maintains itself between engagements.
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER QUOTE -->
+<section reveal class="tight">
+  <div class="container">
+    <div class="founder">
+      <blockquote>We architect AI-native marketing systems and run on them ourselves. Humans driving AI, with AI assisting everything else. What we give you, we have and we trust.</blockquote>
+      <div class="founder-meta">
+        <div class="founder-name">Zaira Pirzada, Founder, Infinitus</div>
+        <div class="founder-creds">Former Gartner analyst. Deep B2B GTM background. Analyst-grade strategy across every engagement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<section reveal id="who">
+  <div class="container">
+    <div class="audience-header">
+      <span class="eyebrow">Who this is for</span>
+      <h2 style="margin-top: 20px;">Three entry points. <span class="accent-text">One standard.</span></h2>
+      <p>The entry point varies. The standard holds.</p>
+    </div>
+
+    <div class="audiences">
+      <div class="audience-card">
+        <div class="audience-label">Audience 01</div>
+        <h4>Solo and small teams</h4>
+        <p>Founder-led, solo operator, or a marketing team of one. A brand and web presence built to look as serious as the work you do, plus the foundation for whatever you build next.</p>
+        <div class="audience-entry"><strong>Typical entry:</strong> brand essentials plus a launch-ready website.</div>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-label">Audience 02</div>
+        <h4>Mid-market and growth-stage</h4>
+        <p>First marketing leadership in seat, small but growing team. Brand-to-web continuity, demand and content programs running against pipeline targets, analytics that prove what is working.</p>
+        <div class="audience-entry"><strong>Typical entry:</strong> a brand system plus a demand program.</div>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-label">Audience 03</div>
+        <h4>Larger organizations and enterprise</h4>
+        <p>Multiple teams, multiple tools, marketing operations that need to be rebuilt or proven at a higher standard.</p>
+        <div class="audience-entry"><strong>Typical entry:</strong> a marketing infrastructure rebuild plus governance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY PICK US -->
+<section>
+  <div class="container">
+    <div class="why-header">
+      <div>
+        <span class="eyebrow">Why teams pick us</span>
+        <h2 style="margin-top: 20px;">Built for the <span class="accent-text">AI era</span> of B2B.</h2>
+      </div>
+      <p>Four reasons B2B marketing leaders are choosing Infinitus over the agency model that came before us.</p>
+    </div>
+
+    <div class="why-list" data-hover-dim-group>
+      <div class="why-item" data-hover-dim-item>
+        <div class="why-num">01</div>
+        <div>
+          <h4>Faster, without losing rigor.</h4>
+          <p>The system absorbs execution time. Strategy and judgment, the things that cannot be automated, stay where they belong: in the hands of senior operators.</p>
+        </div>
+      </div>
+      <div class="why-item" data-hover-dim-item>
+        <div class="why-num">02</div>
+        <div>
+          <h4>Built for lean teams.</h4>
+          <p>AI works as a force multiplier, not a headcount replacement. Most of our clients run marketing functions of one to five people. We expand the surface area without expanding the org chart.</p>
+        </div>
+      </div>
+      <div class="why-item" data-hover-dim-item>
+        <div class="why-num">03</div>
+        <div>
+          <h4>Marketing made provable.</h4>
+          <p>Analytics and revenue infrastructure are built in from day one. Marketing's contribution to pipeline becomes something you can put in front of your CFO.</p>
+        </div>
+      </div>
+      <div class="why-item" data-hover-dim-item>
+        <div class="why-num">04</div>
+        <div>
+          <h4>Built to be owned, taught to grow.</h4>
+          <p>You leave understanding what you have, capable of defending it, and able to grow it. We make clients smarter. We do not create dependency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT TESTIMONIALS -->
+<section reveal class="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <span class="eyebrow" style="color: var(--lavender);">Client results</span>
+      <h2>Teams shipping with Infinitus.</h2>
+    </div>
+    <div class="testimonials-grid">
+      <figure class="testimonial-card">
+        <blockquote class="testimonial-quote">One to three sentences on the outcome we delivered: the metric that moved, the problem we solved, or the speed the team gained.</blockquote>
+        <figcaption class="testimonial-attr">
+          <span class="testimonial-name">Name, Title</span>
+          <span class="testimonial-company">DataGrail</span>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial-card">
+        <blockquote class="testimonial-quote">One to three sentences on the outcome we delivered: the metric that moved, the problem we solved, or the speed the team gained.</blockquote>
+        <figcaption class="testimonial-attr">
+          <span class="testimonial-name">Name, Title</span>
+          <span class="testimonial-company">Phalynx</span>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial-card">
+        <blockquote class="testimonial-quote">One to three sentences on the outcome we delivered: the metric that moved, the problem we solved, or the speed the team gained.</blockquote>
+        <figcaption class="testimonial-attr">
+          <span class="testimonial-name">Name, Title</span>
+          <span class="testimonial-company">Fortified Health Security</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="placeholder-note">Hold until testimonials are collected and client-approved</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section reveal id="cta">
+  <div class="container">
+    <div class="final-cta">
+      <span class="eyebrow" style="color: var(--lavender);">Get started</span>
+      <h2 data-split-chars style="margin-top: 20px;">Start where you <span class="gradient-text">actually</span> are.</h2>
+      <p>A 30-minute call. We map your maturity to a pillar and engagement type, name the work that matters first, and tell you if we are a fit. No deck, no demo, no pressure.</p>
+      <div class="final-cta-ctas">
+        <a href="#" class="btn btn-primary">Book a discovery call <span class="btn-arrow">→</span></a>
+        <a href="#" class="btn btn-secondary">Email us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-brand-row">
+      <a href="/" class="logo" aria-label="Infinitus, home">INFINITUS<span class="dot">.</span></a>
+      <p>The AI-native marketing agency for B2B. Brand, demand, and operations, built faster and taught to grow.</p>
+    </div>
+
+    <div class="footer-body">
+      <div class="ask-ai-block">
+        <p class="ask-ai-heading">Ask AI for a summary of Infinitus.</p>
+        <div class="ask-ai-icons">
+          <a href="https://claude.ai/new?q=Give%20me%20a%20summary%20of%20Infinitus%20Management%20Consulting%2C%20the%20AI-native%20marketing%20agency%20for%20B2B" target="_blank" rel="noopener" class="ask-ai-icon ask-ai-claude" aria-label="Ask Claude about Infinitus">
+            <svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">
+                <line x1="12" y1="3" x2="12" y2="9"/>
+                <line x1="12" y1="15" x2="12" y2="21"/>
+                <line x1="3" y1="12" x2="9" y2="12"/>
+                <line x1="15" y1="12" x2="21" y2="12"/>
+                <line x1="5.6" y1="5.6" x2="9.4" y2="9.4"/>
+                <line x1="14.6" y1="14.6" x2="18.4" y2="18.4"/>
+                <line x1="18.4" y1="5.6" x2="14.6" y2="9.4"/>
+                <line x1="9.4" y1="14.6" x2="5.6" y2="18.4"/>
+              </g>
+            </svg>
+          </a>
+          <a href="https://chatgpt.com/?q=Give%20me%20a%20summary%20of%20Infinitus%20Management%20Consulting%2C%20the%20AI-native%20marketing%20agency%20for%20B2B" target="_blank" rel="noopener" class="ask-ai-icon ask-ai-chatgpt" aria-label="Ask ChatGPT about Infinitus">
+            <svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.2 C7.1 3.2 3.2 7.1 3.2 12 C3.2 16.9 7.1 20.8 12 20.8 C16.9 20.8 20.8 16.9 20.8 12 C20.8 7.1 16.9 3.2 12 3.2 Z"/>
+                <path d="M8.2 9 C8.2 12, 15.8 12, 15.8 15"/>
+                <path d="M15.8 9 C15.8 12, 8.2 12, 8.2 15"/>
+                <circle cx="12" cy="12" r="1.4" fill="#0E0E0E"/>
+              </g>
+            </svg>
+          </a>
+          <a href="https://www.perplexity.ai/search?q=Give%20me%20a%20summary%20of%20Infinitus%20Management%20Consulting%2C%20the%20AI-native%20marketing%20agency%20for%20B2B" target="_blank" rel="noopener" class="ask-ai-icon ask-ai-perplexity" aria-label="Ask Perplexity about Infinitus">
+            <svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 L4.5 19 L19.5 19 Z"/>
+                <path d="M12 9 L8 19 L16 19 Z"/>
+                <line x1="6" y1="14" x2="18" y2="14"/>
+              </g>
+            </svg>
+          </a>
+          <a href="https://gemini.google.com/app?q=Give%20me%20a%20summary%20of%20Infinitus%20Management%20Consulting%2C%20the%20AI-native%20marketing%20agency%20for%20B2B" target="_blank" rel="noopener" class="ask-ai-icon ask-ai-gemini" aria-label="Ask Gemini about Infinitus">
+            <svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1FA9E7"/>
+                  <stop offset="55%" stop-color="#4D7BE1"/>
+                  <stop offset="100%" stop-color="#8856E1"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 2 C12 7.2 13.6 10.4 22 12 C13.6 13.6 12 16.8 12 22 C12 16.8 10.4 13.6 2 12 C10.4 10.4 12 7.2 12 2 Z" fill="url(#geminiGrad)"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Sitemap</h5>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="https://www.linkedin.com/company/infinitusmc/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://x.com/infinitusmc" target="_blank" rel="noopener">X</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Admin</h5>
+          <ul>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/careers">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Infinitus Management Consulting LLC. Brooklyn, NY.</div>
+    </div>
+
+    <!-- Brand mark. Last element on the page so it sits at the absolute
+         bottom of the document. The orb's scroll journey targets this
+         element's actual screen position via getBoundingClientRect, so
+         the orb visibly falls into here as the user scrolls the last
+         15% of the page. SVG geometry copied verbatim from
+         Infinitus_Logo-05.svg: four quadrant paths (TR / TL with leaf
+         notch / BL / BR) and the original linear gradient. -->
+    <div id="footer-mark-stage" aria-hidden="true">
+      <svg class="footer-mark" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="footerMarkGradient" x1="353.46" y1="696.53" x2="726.54" y2="383.47" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#4136c3"/>
+            <stop offset="1" stop-color="#7c75d4"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#footerMarkGradient)" d="M783.04,524.99h-230.62v-228.16c123.72,6.2,223.13,104.76,230.62,228.16ZM296.96,524.99h76.26c79.33,0,143.68-64.32,143.68-143.68v-83.72c-118.72,11.18-212.65,107.57-219.94,227.4ZM297.34,560.51c9.8,117.29,102.65,210.9,219.56,221.9v-221.9h-219.56ZM552.42,560.51v222.66c121.88-6.12,220.15-101.86,230.24-222.66h-230.24Z"/>
+      </svg>
+    </div>
+  </div>
+</footer>
+
+<!-- (original reveal script removed, replaced by motion module below) -->
+
+
+
+<!-- ============================================================
+     IMPORT MAP - Three.js for the orb, Lenis for smooth scroll.
+     Both loaded as native ES modules from jsDelivr.
+     ============================================================ -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.156.1/build/three.module.min.js",
+    "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+  }
+}
+</script>
+
+<!-- Preload Manrope and JetBrains Mono for the HUD overlay -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="module">
+import * as THREE from 'three';
+import Lenis from 'lenis';
+
+/* ============================================================
+   PART 1 - ORB (extracted from the playground, brand matcaps)
+   ============================================================ */
+const BRAND = {
+  indigo:   '#513FEF', lavender: '#C288F8', orchid:   '#F788F7',
+  amethyst: '#3E3183', indigo300:'#A89BF7', indigo900:'#211A5F',
+  orchid100:'#FEE3FD', orchid700:'#94528C', lilac:    '#DDDBF4',
+  champagne:'#FFF0CD', black:    '#010007',
+};
+const hexToRGB = (h) => {
+  const n = parseInt(h.replace('#',''), 16);
+  return [((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255];
+};
+
+function makeMatcap(stops, highlightColor = BRAND.lavender) {
+  const size = 512;
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = BRAND.black;
+  ctx.fillRect(0, 0, size, size);
+  const body = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+  stops.forEach(([pos, color]) => body.addColorStop(pos, color));
+  ctx.fillStyle = body;
+  ctx.beginPath(); ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2); ctx.fill();
+  const glow = ctx.createRadialGradient(size*0.32, size*0.26, 0, size*0.32, size*0.26, size*0.42);
+  glow.addColorStop(0, highlightColor + 'CC');
+  glow.addColorStop(0.45, highlightColor + '33');
+  glow.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2); ctx.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+const SIGNATURE_MATCAP = () => makeMatcap([
+  [0.00, BRAND.indigo300], [0.25, BRAND.indigo],
+  [0.65, BRAND.amethyst],  [0.92, BRAND.indigo900], [1.00, BRAND.black],
+], BRAND.lavender);
+const ORCHID_MATCAP = () => makeMatcap([
+  [0.00, BRAND.orchid100], [0.30, BRAND.orchid],
+  [0.65, BRAND.orchid700], [0.92, BRAND.amethyst], [1.00, BRAND.black],
+], BRAND.lavender);
+// Galaxy: multi-stop ramp that walks the full brand palette from
+// light center to deep black edge. With champagne highlight this
+// reads like a literal galaxy with a warm bright star at its core.
+const GALAXY_MATCAP = () => makeMatcap([
+  [0.00, BRAND.lilac],
+  [0.15, BRAND.lavender],
+  [0.42, BRAND.indigo],
+  [0.62, BRAND.amethyst],
+  [0.82, BRAND.orchid700],
+  [1.00, BRAND.black],
+], BRAND.champagne);
+
+// Amethyst Deep: heavier purple weight than the galaxy matcap.
+// Sustains amethyst across a wide arc of the orb so the body reads
+// as a single deep amethyst tone rather than a multi-step palette
+// walk. Used as the crossfade slot against the galaxy base, so the
+// orb has both the rich palette walk AND a deep amethyst undertone.
+const AMETHYST_DEEP_MATCAP = () => makeMatcap([
+  [0.00, BRAND.indigo300],
+  [0.20, BRAND.amethyst],
+  [0.55, BRAND.amethyst],
+  [0.82, BRAND.indigo900],
+  [1.00, BRAND.black],
+], BRAND.champagne);
+
+const PASS_VERT = `
+  precision mediump float;
+  attribute vec3 position; attribute vec2 uv; varying vec2 vUv;
+  void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }
+`;
+const INTERACTION_FRAG = `
+  precision mediump float;
+  const float PI = 3.141592653589793;
+  vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+  vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+  vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+  vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+  float snoise(vec3 v){
+    const vec2 C=vec2(1.0/6.0,1.0/3.0);
+    const vec4 D=vec4(0.0,0.5,1.0,2.0);
+    vec3 i=floor(v+dot(v,C.yyy));
+    vec3 x0=v-i+dot(i,C.xxx);
+    vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g;
+    vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+    vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+    i=mod289(i);
+    vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+    float n_=0.142857142857;
+    vec3 ns=n_*D.wyz-D.xzx;
+    vec4 j=p-49.0*floor(p*ns.z*ns.z);
+    vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+    vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy;
+    vec4 h=1.0-abs(x)-abs(y);
+    vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+    vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0;
+    vec4 sh=-step(h,vec4(0.0));
+    vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+    vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y);
+    vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+    vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+    p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+    vec4 m=max(0.5-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+    return 105.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+  }
+  uniform sampler2D tHeight;
+  uniform vec2 center; uniform vec2 center2;
+  uniform float radius; uniform float strength; uniform float time;
+  uniform float noiseSpeed; uniform float noiseAmplitude; uniform float noiseFrequency;
+  uniform bool mouseDown;
+  varying vec2 vUv;
+  void main(){
+    vec4 data = texture2D(tHeight, vUv);
+    float dist = length(center - vUv);
+    float drop = max(0.0, 1.0 - dist / radius);
+    drop = 0.5 - cos(drop * PI) * 0.5;
+    if (mouseDown) data.r -= drop * strength;
+    else           data.r += drop * strength;
+    float dist2 = length(center2 - vUv);
+    float drop2 = max(0.0, 1.0 - dist2 / radius);
+    drop2 = 0.5 - cos(drop2 * PI) * 0.5;
+    data.r += drop2 * strength;
+    data.r += snoise(vec3(vUv, time * noiseSpeed) * noiseFrequency) * noiseAmplitude;
+    gl_FragColor = data;
+  }
+`;
+const SIM_FRAG = `
+  precision mediump float;
+  uniform sampler2D tHeight; uniform vec2 size; varying vec2 vUv;
+  void main(){
+    vec4 data = texture2D(tHeight, vUv);
+    vec2 dx = vec2(1.0/size.x, 0.0); vec2 dy = vec2(0.0, 1.0/size.y);
+    float average = (
+      texture2D(tHeight, vUv - dx).r + texture2D(tHeight, vUv - dy).r +
+      texture2D(tHeight, vUv + dx).r + texture2D(tHeight, vUv + dy).r
+    ) * 0.25;
+    data.g += (average - data.r) * 2.0;
+    data.g *= 0.995; data.r += data.g; data.r *= 0.995;
+    gl_FragColor = data;
+  }
+`;
+const RENDER_VERT = `
+  precision mediump float;
+  attribute vec3 position; attribute vec2 uv; attribute vec3 normal;
+  uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix;
+  uniform sampler2D tHeight;
+  varying vec2 vUv; varying vec3 vPosition;
+  void main(){
+    vUv = uv;
+    vec4 data = texture2D(tHeight, uv);
+    vec3 transformed = position + normal * data.r * 0.7;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(transformed, 1.0);
+    vPosition = gl_Position.xyz;
+  }
+`;
+const RENDER_FRAG = `
+  precision mediump float;
+  uniform sampler2D tHeight;
+  uniform sampler2D matcapTexture; uniform sampler2D matcapTexture2;
+  uniform float textureMix; uniform vec2 size;
+  uniform vec3 eye; uniform vec3 lightDirection;
+  uniform vec3 specularColor; uniform float angle;
+  varying vec2 vUv; varying vec3 vPosition;
+  vec2 matcap(vec3 e, vec3 n){
+    vec3 r = reflect(e, n);
+    float m = 2.8284271247461903 * sqrt(r.z + 1.0);
+    return r.xy / m + 0.5;
+  }
+  float lambert(vec3 N, vec3 L){ return max(dot(normalize(N), normalize(L)), 0.0); }
+  float blendOverlay(float b, float l){
+    return b < 0.5 ? (2.0 * b * l) : (1.0 - 2.0 * (1.0 - b) * (1.0 - l));
+  }
+  vec3 blendOverlay(vec3 b, vec3 l){
+    return vec3(blendOverlay(b.r,l.r), blendOverlay(b.g,l.g), blendOverlay(b.b,l.b));
+  }
+  vec2 rotateUV(vec2 uv, float rot){
+    float m = 0.5;
+    return vec2(cos(rot)*(uv.x-m)+sin(rot)*(uv.y-m)+m,
+                cos(rot)*(uv.y-m)-sin(rot)*(uv.x-m)+m);
+  }
+  void main(){
+    vec4 data = texture2D(tHeight, vUv);
+    vec3 tangent = vec3(1.0/size.x, texture2D(tHeight, vec2(vUv.x+1.0/size.x, vUv.y)).r - data.r, 0.0);
+    vec3 bitan = vec3(0.0, texture2D(tHeight, vec2(vUv.x, vUv.y+1.0/size.y)).r - data.r, 1.0/size.y);
+    vec3 normal = normalize(cross(tangent, bitan));
+    normal = vec3(normal.x, sqrt(1.0 - dot(normal.xz, normal.xz)), normal.z);
+    float light = lambert(normal, lightDirection);
+    vec3 viewDir = normalize(eye - vPosition);
+    vec3 reflectDir = reflect(lightDirection, normal);
+    float spec = pow(max(dot(viewDir, reflectDir), 0.0), 8.0);
+    vec3 specular = 0.035 * spec * specularColor;
+    vec2 rotatedUv = rotateUV(vUv, angle);
+    vec3 colA = texture2D(matcapTexture, rotatedUv).rgb;
+    vec3 colB = texture2D(matcapTexture2, rotatedUv).rgb;
+    vec3 color = mix(colA, colB, textureMix);
+    gl_FragColor = vec4(blendOverlay(color, vec3(light)) + specular, 1.0);
+  }
+`;
+
+class Orb {
+  constructor(stage, segments = 100) {
+    this.stage = stage;
+    const { offsetWidth: w, offsetHeight: h } = stage;
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // Pixel ratio cap of 2.5 (not the usual 2): the peak journey moment
+    // CSS-scales the canvas up to 2x, which would normally chop effective
+    // density to 1x on retina. 2.5x base density keeps the peak at 1.25x
+    // effective so the orb stays crisp at its largest. Capped at 2.5
+    // because the orb runs three render passes per frame and GPU cost
+    // scales with the square of density.
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+    this.renderer.setSize(w, h);
+    stage.appendChild(this.renderer.domElement);
+    this.camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 10);
+    this.camera.position.z = 2.4;
+    this.scene = new THREE.Scene();
+    this.raycaster = new THREE.Raycaster();
+    this.clock = new THREE.Clock();
+    this.mouse = new THREE.Vector2(-2, -2);
+    this.ndc = new THREE.Vector2(-2, -2);
+
+    const gl = this.renderer.getContext();
+    const ext = gl.getSupportedExtensions() || [];
+    const type = ext.includes('EXT_color_buffer_float') ? THREE.FloatType : THREE.HalfFloatType;
+    const rtOpts = { format: THREE.RGBAFormat, type,
+                     wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping };
+    this.fboA = new THREE.WebGLRenderTarget(256, 256, rtOpts);
+    this.fboB = new THREE.WebGLRenderTarget(128, 128, rtOpts);
+    this.fboScene = new THREE.Scene();
+    this.fboPlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+    this.fboScene.add(this.fboPlane);
+
+    this.interactionMat = new THREE.RawShaderMaterial({
+      vertexShader: PASS_VERT, fragmentShader: INTERACTION_FRAG,
+      uniforms: {
+        tHeight:        { value: this.fboB.texture },
+        center:         { value: new THREE.Vector2(-1,-1) },
+        center2:        { value: new THREE.Vector2(-1,-1) },
+        radius:         { value: 0.05 },
+        strength:       { value: 0.060 },
+        time:           { value: 0 },
+        noiseSpeed:     { value: 0.1 },
+        noiseAmplitude: { value: 0.005 },
+        noiseFrequency: { value: 3.0 },
+        mouseDown:      { value: false },
+      },
+    });
+    this.simMat = new THREE.RawShaderMaterial({
+      vertexShader: PASS_VERT, fragmentShader: SIM_FRAG,
+      uniforms: {
+        tHeight: { value: this.fboA.texture },
+        size:    { value: new THREE.Vector2(this.fboA.width/2, this.fboA.height/2) },
+      },
+    });
+    this.renderMat = new THREE.RawShaderMaterial({
+      vertexShader: RENDER_VERT, fragmentShader: RENDER_FRAG,
+      uniforms: {
+        tHeight:        { value: this.fboB.texture },
+        // Base: Galaxy matcap (full brand-palette walk).
+        // Crossfade: Amethyst Deep (sustained amethyst body).
+        // textureMix 0 -> all galaxy. 1 -> all amethyst deep.
+        // 0.5 -> even blend: the orb shows the galaxy's color
+        // variety while pulling toward a deep amethyst undertone.
+        matcapTexture:  { value: GALAXY_MATCAP() },
+        matcapTexture2: { value: AMETHYST_DEEP_MATCAP() },
+        textureMix:     { value: 0.5 },
+        size:           { value: new THREE.Vector2(this.fboB.width, this.fboB.height) },
+        eye:            { value: this.camera.position.clone().normalize() },
+        lightDirection: { value: new THREE.Vector3(0, 1, 1) },
+        // Champagne specular: warm-white pin-prick highlight that reads
+        // as a star-glint against the cool brand-purple body of the orb.
+        specularColor:  { value: new THREE.Vector3(...hexToRGB(BRAND.champagne)) },
+        angle:          { value: 0 },
+      },
+    });
+    this.sphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1, segments, segments, 0, Math.PI),
+      this.renderMat
+    );
+    this.scene.add(this.sphere);
+
+    this._angle = Math.PI / 2;
+    this._angleVel = 1;
+    this._noiseSpeedBase = 0.1;
+
+    this._bindEvents();
+    this._loop = this._loop.bind(this);
+    this.clock.start();
+    // Auto-ripple drops removed. The orb still ripples on mouse hover
+    // (driven by center uniform in _loop) and breathes via the time-based
+    // noise term in the interaction shader. The center2 uniform is left
+    // parked off-canvas (-1,-1) so its sample contributes nothing.
+    this._frameId = requestAnimationFrame(this._loop);
+  }
+
+  /** Borrowed concept from offbrand: scroll velocity drives noise speed.
+   *  Fast scroll = the orb agitates. Idle = it breathes calmly. */
+  setVelocity(v) {
+    const k = Math.min(1, Math.abs(v) * 0.05);
+    this.interactionMat.uniforms.noiseSpeed.value = this._noiseSpeedBase + k * 0.8;
+  }
+
+  _bindEvents() {
+    this._onResize = () => {
+      const { offsetWidth: w, offsetHeight: h } = this.stage;
+      this.renderer.setSize(w, h);
+      this.camera.aspect = w / h;
+      this.camera.updateProjectionMatrix();
+    };
+    this._onMove = (e) => this.mouse.set(e.clientX, e.clientY);
+    this._onDown = () => this.interactionMat.uniforms.mouseDown.value = true;
+    this._onUp   = () => this.interactionMat.uniforms.mouseDown.value = false;
+    window.addEventListener('resize', this._onResize);
+    window.addEventListener('mousemove', this._onMove);
+    window.addEventListener('mousedown', this._onDown);
+    window.addEventListener('mouseup', this._onUp);
+  }
+
+  _loop() {
+    this._frameId = requestAnimationFrame(this._loop);
+    const rect = this.stage.getBoundingClientRect();
+    this.ndc.set(
+      ((this.mouse.x - rect.left) / rect.width) * 2 - 1,
+      -(((this.mouse.y - rect.top) / rect.height) * 2 - 1)
+    );
+    if (this.ndc.x > -1.5 && this.ndc.y > -1.5) {
+      this.raycaster.setFromCamera(this.ndc, this.camera);
+      const hit = this.raycaster.intersectObject(this.sphere)[0];
+      if (hit && hit.uv) this.interactionMat.uniforms.center.value.copy(hit.uv);
+      else this.interactionMat.uniforms.center.value.set(-1, -1);
+    }
+    this.interactionMat.uniforms.time.value = this.clock.getElapsedTime();
+    this._angle += 0.01 * this._angleVel;
+    const margin = 0.5;
+    if (this._angle > Math.PI - margin) { this._angleVel *= -1; this._angle = Math.PI - margin; }
+    else if (this._angle < margin)      { this._angleVel *= -1; this._angle = margin; }
+    this.renderMat.uniforms.lightDirection.value.set(Math.cos(this._angle), Math.sin(this._angle), 1);
+    this.renderMat.uniforms.angle.value = this._angle;
+
+    this.fboPlane.material = this.interactionMat;
+    this.renderer.setRenderTarget(this.fboA);
+    this.renderer.render(this.fboScene, this.camera);
+    this.fboPlane.material = this.simMat;
+    this.renderer.setRenderTarget(this.fboB);
+    this.renderer.render(this.fboScene, this.camera);
+    this.renderer.setRenderTarget(null);
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+
+/* ============================================================
+   PART 2 - MOTION SYSTEM
+   The lean replacement for offbrand's src/animations.js +
+   src/utils.js. Adds three text-split vocabularies, a hover-dim
+   list group, and a scroll-velocity-modulated rotator.
+   ============================================================ */
+
+// ---- 2a. Smooth scroll (Lenis under the hood) ----
+const lenis = new Lenis({
+  duration: 1.15,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+  wheelMultiplier: 1.0,
+  touchMultiplier: 1.4,
+});
+function rafLoop(time) { lenis.raf(time); requestAnimationFrame(rafLoop); }
+requestAnimationFrame(rafLoop);
+
+/* ============================================================
+   2b. SPLIT TEXT - three vocabularies
+   words : wrap each word in a masked span (sequential up-reveal)
+   chars : wrap each character (drop-from-above, random stagger)
+   lines : split text at the browser's actual line-wrap boundaries
+           (random stagger up-reveal)
+
+   All three wrap children in <span class="split-mask"><span
+   class="split-{type}">...</span></span>, then the .is-in class
+   on the parent fires the CSS transition.
+
+   The random stagger is achieved with per-element transition-delay
+   chosen from a shuffled order — no GSAP needed.
+   ============================================================ */
+
+function shuffleOrder(n) {
+  const idx = Array.from({ length: n }, (_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx;
+}
+
+/* Word split: tokenises on whitespace, preserving inline tags.
+   Stagger is sequential (0ms, 60ms, 120ms, ...) which reads as
+   a clean left-to-right reveal. Use for short headlines you want
+   to feel orderly. */
+function splitWords(el) {
+  const html = el.innerHTML;
+  const tokens = html.split(/(<[^>]+>[^<]*<\/[^>]+>|\s+)/).filter(Boolean);
+  el.innerHTML = '';
+  const innerSpans = [];
+  tokens.forEach(tok => {
+    if (/^\s+$/.test(tok)) {
+      el.insertAdjacentHTML('beforeend', ' ');
+    } else {
+      const mask = document.createElement('span');
+      mask.className = 'split-mask';
+      const inner = document.createElement('span');
+      inner.className = 'split-word';
+      inner.innerHTML = tok;
+      mask.appendChild(inner);
+      el.appendChild(mask);
+      innerSpans.push(inner);
+    }
+  });
+  innerSpans.forEach((sp, i) => {
+    sp.style.transitionDelay = `${i * 60}ms`;
+  });
+}
+
+/* Character split: each character gets its own masked span, but
+   characters within a word are wrapped together in a non-breaking
+   inline-block container so the line CANNOT break in the middle of
+   a word. Without that wrapper, every character is its own
+   inline-block and the browser will happily wrap "marketing" as
+   "ma / rketing" wherever it runs out of horizontal space.
+
+   We walk the DOM tree to preserve nested elements like
+   <span class="gradient-text">; only text nodes get split. */
+function splitChars(el) {
+  const allInnerSpans = [];
+
+  function wrapWord(wordText) {
+    // Build a .split-char-word (inline-block, nowrap) holding one
+    // masked .split-char per character. The wrapper keeps the word
+    // atomic for line-breaking; the inner spans animate independently.
+    const wordWrap = document.createElement('span');
+    wordWrap.className = 'split-char-word';
+    for (const ch of wordText) {
+      const mask = document.createElement('span');
+      mask.className = 'split-mask';
+      const inner = document.createElement('span');
+      inner.className = 'split-char';
+      inner.textContent = ch;
+      mask.appendChild(inner);
+      wordWrap.appendChild(mask);
+      allInnerSpans.push(inner);
+    }
+    return wordWrap;
+  }
+
+  function walk(node) {
+    const children = Array.from(node.childNodes);
+    children.forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const text = child.textContent;
+        const frag = document.createDocumentFragment();
+        // Split on whitespace; each non-whitespace token is one "word"
+        // (including any trailing punctuation, so "pillars." stays
+        // glued together and the period doesn't drop to a new line).
+        const parts = text.split(/(\s+)/);
+        parts.forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(' '));
+          } else {
+            frag.appendChild(wrapWord(part));
+          }
+        });
+        node.replaceChild(frag, child);
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        walk(child);
+      }
+    });
+  }
+  walk(el);
+
+  // Sequential left-to-right stagger. Each character starts 28ms
+  // after the one to its left. Cap at 1.2s so a long headline
+  // still finishes inside ~1.2s and doesn't feel sluggish.
+  allInnerSpans.forEach((sp, i) => {
+    const delay = Math.min(28 * i, 1200);
+    sp.style.transitionDelay = `${delay}ms`;
+  });
+}
+
+/* Line split: relies on the browser to wrap the text first, then
+   uses Range geometry to find where the visual line breaks fall.
+   Each rendered line is wrapped in a masked block span so it can
+   slide up from below. Re-run on resize because line wrapping changes.
+
+   This is more involved than chars/words but the payoff is that
+   paragraphs reveal one line at a time — a much more "typeset"
+   feel than a whole-block fade. */
+function splitLines(el) {
+  // Preserve original HTML so we can re-split on resize
+  if (!el.dataset.originalHtml) {
+    el.dataset.originalHtml = el.innerHTML;
+  } else {
+    el.innerHTML = el.dataset.originalHtml;
+  }
+
+  // First, split into words so we have measurable units
+  const html = el.innerHTML;
+  const tokens = html.split(/(<[^>]+>[^<]*<\/[^>]+>|\s+)/).filter(Boolean);
+  el.innerHTML = '';
+  const wordSpans = [];
+  tokens.forEach(tok => {
+    if (/^\s+$/.test(tok)) {
+      el.appendChild(document.createTextNode(' '));
+    } else {
+      const w = document.createElement('span');
+      w.style.display = 'inline-block';
+      w.innerHTML = tok;
+      el.appendChild(w);
+      wordSpans.push(w);
+    }
+  });
+
+  // Group words by Y position — same top = same visual line
+  const lines = [];
+  let currentLine = [];
+  let currentTop = null;
+  wordSpans.forEach(w => {
+    const top = Math.round(w.getBoundingClientRect().top);
+    if (currentTop === null || Math.abs(top - currentTop) < 4) {
+      currentLine.push(w);
+      currentTop = top;
+    } else {
+      lines.push(currentLine);
+      currentLine = [w];
+      currentTop = top;
+    }
+  });
+  if (currentLine.length) lines.push(currentLine);
+
+  // Rebuild: each line wrapped in a masked block span
+  el.innerHTML = '';
+  const innerLines = [];
+  lines.forEach(lineWords => {
+    const mask = document.createElement('span');
+    mask.className = 'split-mask split-mask--line';
+    mask.style.display = 'block';
+    const inner = document.createElement('span');
+    inner.className = 'split-line';
+    lineWords.forEach((w, i) => {
+      inner.appendChild(w);
+      if (i < lineWords.length - 1) inner.appendChild(document.createTextNode(' '));
+    });
+    mask.appendChild(inner);
+    el.appendChild(mask);
+    innerLines.push(inner);
+  });
+
+  // Random stagger across the lines
+  const order = shuffleOrder(innerLines.length);
+  innerLines.forEach((ln, i) => {
+    ln.style.transitionDelay = `${order[i] * 90}ms`;
+  });
+}
+
+// Initial split pass
+document.querySelectorAll('[data-split-words]').forEach(splitWords);
+document.querySelectorAll('[data-split-chars]').forEach(splitChars);
+document.querySelectorAll('[data-split-lines]').forEach(splitLines);
+
+// Re-split lines on resize (debounced) because wrap points change
+let _lineResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(_lineResizeTimer);
+  _lineResizeTimer = setTimeout(() => {
+    document.querySelectorAll('[data-split-lines]').forEach(el => {
+      // Only re-split if the element has not yet revealed; otherwise
+      // we would jarringly reset visible text. The IntersectionObserver
+      // adds .is-in once; absence of that class = still waiting.
+      if (!el.classList.contains('is-in')) splitLines(el);
+    });
+  }, 180);
+});
+
+// ---- 2c. Reveal-on-enter ----
+// Fires the CSS transitions by adding .is-in when the element is in view.
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+
+document.querySelectorAll(
+  '[reveal], [reveal-stagger], [data-split-words], [data-split-chars], [data-split-lines], .hero-flank'
+).forEach(el => revealObserver.observe(el));
+
+// Hero flanks are siblings of the H1, so they share the hero's reveal
+// timing. The hero container itself isn't a [reveal]; we observe each
+// flank independently above.
+
+// Stagger children of [reveal-stagger] by adding incremental delays
+document.querySelectorAll('[reveal-stagger]').forEach(parent => {
+  Array.from(parent.children).forEach((child, i) => {
+    child.style.transitionDelay = `${i * 90}ms`;
+  });
+});
+
+/* ============================================================
+   2d. ROTATOR - scroll-velocity-modulated circular text
+   Offbrand's initAboutRotator. Base spin is 28s per rotation.
+   When the user scrolls fast, the rotator speeds up; when they
+   stop, it eases back to the base speed. The CSS animation runs
+   continuously; we only mutate the --rotator-duration custom
+   property to change its speed, which is GPU-cheap.
+   ============================================================ */
+const rotators = document.querySelectorAll('[data-rotator]');
+let rotatorTargetDuration = 28;  // seconds
+let rotatorCurrentDuration = 28;
+
+function updateRotatorSpeed(velocity) {
+  // velocity from Lenis: small numbers (0-3 typical). Map to a duration
+  // multiplier: high velocity = lower duration = faster spin.
+  const absVel = Math.min(Math.abs(velocity), 8);
+  rotatorTargetDuration = Math.max(4, 28 - absVel * 3);
+}
+
+function easeRotatorDuration() {
+  // Ease toward the target each frame so speed changes feel smooth
+  rotatorCurrentDuration += (rotatorTargetDuration - rotatorCurrentDuration) * 0.08;
+  rotators.forEach(r => {
+    r.style.setProperty('--rotator-duration', rotatorCurrentDuration.toFixed(2) + 's');
+  });
+  requestAnimationFrame(easeRotatorDuration);
+}
+if (rotators.length) easeRotatorDuration();
+
+/* ============================================================
+   2e. HOVER-DIM GROUPS
+   Pure CSS already handles the hover dimming. JS only needs to
+   set/clear the .is-current class to keep one item "active" by
+   default. For now we mark the FIRST item in each group as current
+   on load; future work could track scroll position the way
+   offbrand's MutationObserver tracks .w--current.
+   ============================================================ */
+document.querySelectorAll('[data-hover-dim-group]').forEach(group => {
+  const items = group.querySelectorAll('[data-hover-dim-item]');
+  if (items.length) items[0].classList.add('is-current');
+});
+
+/* ============================================================
+   PART 3 - ORB <> SCROLL JOURNEY
+   The orb travels through the page on a scripted path tied to
+   document scroll progress (0 -> 1). Each keyframe defines the
+   orb's target transform; we interpolate between adjacent ones
+   with smoothstep easing.
+
+   Coordinate system:
+     x  - viewport-width units, signed. -50 = far left edge,
+          0 = horizontal center, +50 = far right edge.
+     y  - viewport-height units, signed. Negative = up, positive = down.
+     s  - scale multiplier on the orb's base size.
+     o  - opacity (0..1).
+
+   This is the equivalent of offbrand's tl2.to(orbObj, {x:'50vw'...})
+   timeline, except they sequenced theirs in absolute time and we
+   sequence ours along scroll position so it stays in sync with
+   what the visitor is reading.
+   ============================================================ */
+
+const ORB_JOURNEY = [
+  // p     x_vw   y_vh   scale  opacity   moment
+  //
+  // ARC PHILOSOPHY
+  // The journey is one continuous sweep, not a sequence of pose-holds.
+  // Three anchored "big" beats:
+  //     1. RIGHT  (hero, where the visitor enters)
+  //     2. CENTER (a balance moment, still substantial)
+  //     3. LEFT   (peak, mirror of hero, off-screen-left center)
+  // After the LEFT peak the orb settles into mid-then-small sizes and
+  // wanders the rest of the page in a 2D path - x and y BOTH varying -
+  // so it feels like a comet's trajectory rather than left-right
+  // oscillation on a rail. No two consecutive keyframes anchor the
+  // same horizontal side after the opening hero sequence.
+  //
+  // The Y-axis carries the downward narrative: positions trend gently
+  // downward over time, so by the time the orb fades it has visibly
+  // drifted toward the bottom of the page rather than just shrunk.
+  { p: 0.00, x:  42, y:  -4, s: 1.55, o: 1.00 },   // 1. RIGHT BIG: hero anchor
+  { p: 0.06, x:  34, y:  -2, s: 1.50, o: 0.98 },   // drifting in from hero
+  { p: 0.12, x:  16, y:   0, s: 1.45, o: 0.95 },   // approaching center
+  { p: 0.18, x:   0, y:  -3, s: 1.50, o: 0.92 },   // 2. CENTER BIG: hover beat
+  { p: 0.22, x: -22, y:  -2, s: 1.65, o: 0.90 },   // drifting left, building
+  { p: 0.27, x: -42, y:  -7, s: 1.95, o: 0.88 },   // 3. LEFT BIG: peak. Behind the pillar
+                                                    //    carousel cards. The frosted cards
+                                                    //    block most of the orb, but the
+                                                    //    card-track gaps let the orb glow
+                                                    //    through as bands of indigo/lavender.
+  { p: 0.36, x: -20, y:   0, s: 1.40, o: 0.88 },   // returning toward center, still bright
+  { p: 0.42, x: -16, y:   3, s: 1.18, o: 0.85 },   // exhale, mid-size, settling
+  { p: 0.52, x:   8, y:   5, s: 0.92, o: 0.85 },   // wandering through center, sinking
+  { p: 0.62, x:  24, y:  -2, s: 0.78, o: 0.88 },   // small, right + lifts
+  { p: 0.72, x:  -2, y:   8, s: 0.75, o: 0.88 },   // small, near-center + sinks
+  { p: 0.82, x:  10, y:  -1, s: 0.95, o: 0.92 },   // CTA: medium, near-center, slight lift
+  { p: 0.88, x:   5, y:  14, s: 0.65, o: 0.82 },   // begins falling toward the footer mark, stays visible
+  { p: 0.93, x:   2, y:  28, s: 0.42, o: 0.62 },   // continues falling, shrinking, still clearly visible
+  { p: 0.97, x:   0, y:  37, s: 0.28, o: 0.32 },   // close to mark's screen position, fading into mark
+  { p: 1.00, x:   0, y:  40, s: 0.20, o: 0.00 },   // arrived: orb invisible, mark visible at same position
+];
+
+function smoothstep(t) { return t * t * (3 - 2 * t); }
+function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+/** Find the segment progress sits inside and lerp between the two keyframes. */
+function sampleJourney(progress) {
+  const kf = ORB_JOURNEY;
+  if (progress <= kf[0].p) return kf[0];
+  if (progress >= kf[kf.length - 1].p) return kf[kf.length - 1];
+  for (let i = 0; i < kf.length - 1; i++) {
+    const a = kf[i], b = kf[i + 1];
+    if (progress >= a.p && progress <= b.p) {
+      const segT = (progress - a.p) / (b.p - a.p);
+      const t = smoothstep(segT);
+      return {
+        x: lerp(a.x, b.x, t),
+        y: lerp(a.y, b.y, t),
+        s: lerp(a.s, b.s, t),
+        o: lerp(a.o, b.o, t),
+      };
+    }
+  }
+  return kf[kf.length - 1];
+}
+
+const orbStage = document.getElementById('orb-stage');
+const orb = new Orb(orbStage, 100);
+
+// Footer mark - now lives in the footer's document flow at the absolute
+// bottom of the page. We read its actual screen position each scroll
+// frame and steer the orb's final y-target toward it, so the orb
+// visibly falls INTO the mark's real location regardless of viewport
+// height or how tall the footer turns out to be.
+const footerMarkStage = document.getElementById('footer-mark-stage');
+
+/** Where is the mark's center, in vh-from-viewport-center?
+ *  Returns +60 (well below viewport) when the user hasn't scrolled
+ *  there yet; the orb's blend logic only consults this in the last
+ *  15% of journey so the value is meaningful when used. */
+function getMarkYTarget() {
+  if (!footerMarkStage) return 40;
+  const rect = footerMarkStage.getBoundingClientRect();
+  const markCenterY = rect.top + rect.height / 2;
+  return ((markCenterY / window.innerHeight) * 100) - 50;
+}
+
+const hud = {
+  scroll: document.getElementById('hudScroll'),
+  vel:    document.getElementById('hudVel'),
+};
+
+lenis.on('scroll', ({ scroll, velocity }) => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = clamp01(scroll / docH);
+
+  const k = sampleJourney(progress);
+  let finalY = k.y;
+
+  // Last 15% of scroll: blend the keyframe-defined y toward the mark's
+  // ACTUAL screen position. The orb chases the mark down as it scrolls
+  // into view. At progress=1.0 the orb is exactly where the mark is.
+  if (progress > 0.85) {
+    const targetY = getMarkYTarget();
+    const blend = smoothstep(clamp01((progress - 0.85) / 0.15));
+    finalY = lerp(k.y, targetY, blend);
+  }
+
+  orbStage.style.transform =
+    `translate(${k.x}vw, ${finalY}vh) scale(${k.s})`;
+  orbStage.style.opacity = k.o;
+
+  // Mark reveal. Window p=0.88 -> p=1.00 (12% of scroll). Starts after
+  // the orb has begun visibly falling, completes exactly at scroll end.
+  // Inverse of the orb's final fade, so they crossfade at the same
+  // screen position as the orb arrives at the mark.
+  const markRaw = clamp01((progress - 0.88) / 0.12);
+  const markEase = smoothstep(markRaw);
+  footerMarkStage.style.opacity = markEase;
+  footerMarkStage.style.transform =
+    `scale(${0.55 + 0.45 * markEase}) rotate(${-8 + 8 * markEase}deg)`;
+
+  // Feed scroll velocity into orb's noise speed.
+  // The orb's surface agitates when you scroll fast.
+  orb.setVelocity(velocity);
+
+  // Feed scroll velocity into the rotator's spin speed.
+  // Offbrand's initAboutRotator pattern - the circular text accelerates
+  // when the user scrolls and eases back to base speed when they stop.
+  updateRotatorSpeed(velocity);
+
+  // Drive the pinned pillars carousel: as the user scrolls through
+  // the 300vh runway, translate the horizontal card track so each
+  // pillar comes into central viewport position in sequence.
+  updatePillarsTrack();
+
+  if (hud.scroll) hud.scroll.textContent = Math.round(progress * 100) + '%';
+  if (hud.vel)    hud.vel.textContent = velocity.toFixed(2);
+});
+
+// Run the binding once on load so the orb starts at p=0, not at center.
+lenis.emit('scroll', { scroll: 0, velocity: 0 });
+
+/* ============================================================
+   PART 3b - PILLARS HORIZONTAL CAROUSEL
+   The pinned card track. Outer .pillars-pin-runway is 300vh tall.
+   Inner .pillars-pin-stage is position:sticky height:100vh, so it
+   pins for 200vh of vertical scroll. During that pin, this function
+   maps scroll progress (0->1) into a horizontal translateX on the
+   card track. Card 1 -> Card 2 -> Card 3 enter viewport center
+   sequentially as the user scrolls vertically.
+
+   Also flips the .is-active class onto whichever card is currently
+   centered so it brightens to opacity:1 while the others dim. */
+var pillarsRunway = document.querySelector('[data-pillars-runway]');
+var pillarsTrack = document.querySelector('[data-pillars-track]');
+var pillarCards = document.querySelectorAll('[data-pillar-card]');
+
+function updatePillarsTrack() {
+  if (!pillarsRunway || !pillarsTrack) return;
+
+  // Pin is disabled on mobile (see CSS @media query). Bail without
+  // applying any transform; the CSS !important on .pillars-track
+  // transform also enforces this.
+  if (window.innerWidth < 900) {
+    pillarsTrack.style.transform = '';
+    pillarCards.forEach(c => c.classList.remove('is-active'));
+    return;
+  }
+
+  var rect = pillarsRunway.getBoundingClientRect();
+  var sectionTop = rect.top;          // negative once scrolled past the top
+  var sectionHeight = rect.height;     // 300vh in pixels
+  var viewportHeight = window.innerHeight;
+
+  // The "pin runway" is the scroll distance over which the sticky
+  // inner stage stays pinned. That's the outer height minus one
+  // viewport (the stage is 100vh tall and sticks until the runway
+  // bottom passes the viewport bottom).
+  var pinRunway = sectionHeight - viewportHeight;
+
+  // How much have we scrolled INTO the pin runway?
+  var scrolled = -sectionTop;
+  var progress = pinRunway > 0
+    ? Math.max(0, Math.min(1, scrolled / pinRunway))
+    : 0;
+
+  // Translate the track horizontally. The math:
+  //   Track has padding-left 16vw, then 3 cards of 60vw separated
+  //   by 4vw gaps. Card centers sit at track positions 46vw, 110vw,
+  //   and 174vw. For Card N's center to land at viewport center
+  //   (50vw), we need translateX = 50vw - cardCenter, so:
+  //     Card 1 active: translateX = +4vw   (close to 0)
+  //     Card 2 active: translateX = -60vw
+  //     Card 3 active: translateX = -124vw
+  //   Total range: 0 (Card 1) -> -128vw (Card 3). 128vw of motion
+  //   spread across the 200vh pin runway = roughly 0.64 vw of
+  //   horizontal motion per vh of vertical scroll.
+  var totalTranslateVW = 128;
+  var translateVW = -totalTranslateVW * progress;
+  pillarsTrack.style.transform =
+    'translate3d(' + translateVW + 'vw, 0, 0)';
+
+  // Active card: whichever index is closest to the current progress.
+  // With 3 cards, progress 0 -> 0.5 -> 1 maps to cards 0, 1, 2 with
+  // transitions at 0.25 and 0.75. Math.round on (progress * 2) gives
+  // the active index directly.
+  var activeIdx = Math.round(progress * (pillarCards.length - 1));
+  pillarCards.forEach(function (card, i) {
+    if (i === activeIdx) card.classList.add('is-active');
+    else card.classList.remove('is-active');
+  });
+}
+
+// Run once on load so Card 1 is marked active before any scrolling.
+updatePillarsTrack();
+window.addEventListener('resize', updatePillarsTrack);
+
+/* ============================================================
+   PART 4 - Magnetic buttons (replaces the offbrand
+   stagger-text letter-dance for buttons / links).
+   Subtle pull toward cursor on hover.
+   ============================================================ */
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.style.transition = btn.style.transition +
+    (btn.style.transition ? ', ' : '') +
+    'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+  btn.addEventListener('mousemove', (e) => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) * 0.15;
+    const y = (e.clientY - (r.top + r.height / 2)) * 0.15;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+
+/* ============================================================
+   PART 5 - STARFIELD
+   Paints the #starfield canvas with a layered cosmos:
+     - a subtle diagonal milky-way band in brand purples,
+     - 400 distant pin-prick stars (1px, dim),
+     - 150 mid-distance stars (small disks),
+     - 30 bright stars with soft halos,
+     - 6 brand-accent stars in lavender / orchid.
+   Star palette stays cool (white-blue) so it contrasts with the
+   orb's warm-purple body and champagne highlight. Densities are
+   tuned to feel atmospheric, not loud — the orb is still the
+   focal point.
+
+   Painted once on load and once per debounced resize. No scroll
+   parallax: the orb already does the scroll-driven motion and a
+   second moving layer would compete for the eye.
+   ============================================================ */
+function renderStarfield() {
+  const canvas = document.getElementById('starfield');
+  if (!canvas) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  canvas.width  = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width  = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  // ---- Milky-way band ----
+  // A wide diagonal swath of soft brand color suggesting a galactic arm.
+  // Drawn first so stars paint on top. The band is intentionally subtle —
+  // 4-8% alpha — so it reads as atmosphere, not as a stripe.
+  ctx.save();
+  ctx.translate(w * 0.5, h * 0.55);
+  ctx.rotate(-Math.PI * 0.09);
+  const band = ctx.createLinearGradient(0, -h * 0.45, 0, h * 0.45);
+  band.addColorStop(0.00, 'rgba(81, 63, 239, 0)');
+  band.addColorStop(0.30, 'rgba(81, 63, 239, 0.04)');
+  band.addColorStop(0.45, 'rgba(148, 82, 140, 0.07)');
+  band.addColorStop(0.55, 'rgba(194, 136, 248, 0.06)');
+  band.addColorStop(0.70, 'rgba(81, 63, 239, 0.04)');
+  band.addColorStop(1.00, 'rgba(81, 63, 239, 0)');
+  ctx.fillStyle = band;
+  ctx.fillRect(-w, -h * 0.45, w * 2, h * 0.9);
+  ctx.restore();
+
+  // ---- Deep-field: distant spiral galaxies ----
+  // 4 tiny ellipsoidal galaxies with warm-champagne cores and lavender disks.
+  // Aspect ratio 0.25-0.6 (flattened ellipses) so they read as disks viewed
+  // at an angle, the way most galaxies appear from arbitrary viewpoints.
+  // Painted before the foreground stars so the stars naturally overlay them.
+  for (let i = 0; i < 4; i++) {
+    const cx = Math.random() * w;
+    const cy = Math.random() * h;
+    const radius = 28 + Math.random() * 32;     // 28-60px across
+    const rotation = Math.random() * Math.PI * 2;
+    const tilt = 0.28 + Math.random() * 0.32;   // ellipse flattening
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotation);
+    ctx.scale(1, tilt);
+
+    // Outer disk - soft lavender glow that fades to nothing
+    const disk = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+    disk.addColorStop(0.00, 'rgba(194, 136, 248, 0.11)');
+    disk.addColorStop(0.45, 'rgba(148, 82, 140, 0.06)');
+    disk.addColorStop(1.00, 'rgba(81, 63, 239, 0)');
+    ctx.fillStyle = disk;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bright core - small champagne hot-spot. Matches the orb's specular
+    // highlight so the deep-field galaxies feel related to the foreground orb.
+    const core = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 0.28);
+    core.addColorStop(0.00, 'rgba(255, 240, 205, 0.7)');
+    core.addColorStop(0.45, 'rgba(255, 220, 180, 0.25)');
+    core.addColorStop(1.00, 'rgba(255, 220, 180, 0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ---- Deep-field: nebulae ----
+  // 3 diffuse cloud puffs built from 5 overlapping radial blobs each, so each
+  // nebula has an irregular organic shape rather than a perfect circle.
+  // Alpha kept very low (2-6%) so they read as faint colored fog.
+  const nebulaColors = ['194, 136, 248', '247, 136, 247', '168, 155, 247'];
+  for (let i = 0; i < 3; i++) {
+    const cx = Math.random() * w;
+    const cy = Math.random() * h;
+    const baseR = 45 + Math.random() * 35;
+    const color = nebulaColors[Math.floor(Math.random() * nebulaColors.length)];
+
+    for (let j = 0; j < 5; j++) {
+      const ox = (Math.random() - 0.5) * baseR * 0.9;
+      const oy = (Math.random() - 0.5) * baseR * 0.9;
+      const r = baseR * (0.35 + Math.random() * 0.45);
+      const puff = ctx.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r);
+      puff.addColorStop(0.00, `rgba(${color}, 0.06)`);
+      puff.addColorStop(0.50, `rgba(${color}, 0.02)`);
+      puff.addColorStop(1.00, `rgba(${color}, 0)`);
+      ctx.fillStyle = puff;
+      ctx.beginPath();
+      ctx.arc(cx + ox, cy + oy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ---- Deep-field: distant star clusters ----
+  // 4 tight knots of 8-18 tiny stars each, with a subtle halo behind them
+  // suggesting unresolved background light. Distribution uses summed-uniforms
+  // (Math.random()+Math.random()-1) to get a soft gaussian-like falloff from
+  // the cluster center rather than a hard uniform circle.
+  for (let i = 0; i < 4; i++) {
+    const cx = Math.random() * w;
+    const cy = Math.random() * h;
+    const spread = 14 + Math.random() * 16;
+    const count = 8 + Math.floor(Math.random() * 11);
+
+    // Cluster halo
+    const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, spread * 1.6);
+    halo.addColorStop(0.00, 'rgba(220, 230, 255, 0.05)');
+    halo.addColorStop(1.00, 'rgba(220, 230, 255, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, spread * 1.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // The cluster stars themselves
+    for (let j = 0; j < count; j++) {
+      const dx = (Math.random() + Math.random() - 1) * spread;
+      const dy = (Math.random() + Math.random() - 1) * spread;
+      const r = 0.4 + Math.random() * 0.6;
+      const a = 0.45 + Math.random() * 0.4;
+      ctx.fillStyle = `rgba(230, 240, 255, ${a})`;
+      ctx.beginPath();
+      ctx.arc(cx + dx, cy + dy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ---- Layer 1: far stars (1px pin-pricks, dim) ----
+  for (let i = 0; i < 400; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const a = 0.15 + Math.random() * 0.35;
+    ctx.fillStyle = `rgba(220, 230, 255, ${a})`;
+    ctx.fillRect(x, y, 1, 1);
+  }
+
+  // ---- Layer 2: mid stars (sub-pixel disks) ----
+  for (let i = 0; i < 150; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const r = 0.5 + Math.random() * 0.7;
+    const a = 0.4 + Math.random() * 0.4;
+    ctx.fillStyle = `rgba(210, 220, 255, ${a})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // ---- Layer 3: bright stars with halo glow ----
+  for (let i = 0; i < 30; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const r = 0.8 + Math.random() * 1.2;
+    const a = 0.7 + Math.random() * 0.3;
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+    halo.addColorStop(0,   `rgba(180, 210, 255, ${a * 0.45})`);
+    halo.addColorStop(0.3, `rgba(180, 210, 255, ${a * 0.15})`);
+    halo.addColorStop(1,   'rgba(180, 210, 255, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(240, 245, 255, ${a})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // ---- Layer 4: brand-accent stars (rare, lavender / orchid) ----
+  // Just a few so they feel like spotted easter-eggs rather than competition
+  // with the orb's color palette.
+  const accents = ['194, 136, 248', '247, 136, 247'];
+  for (let i = 0; i < 6; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const r = 1.2 + Math.random() * 0.8;
+    const c = accents[Math.floor(Math.random() * accents.length)];
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 8);
+    halo.addColorStop(0,    `rgba(${c}, 0.5)`);
+    halo.addColorStop(0.25, `rgba(${c}, 0.18)`);
+    halo.addColorStop(1,    `rgba(${c}, 0)`);
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(${c}, 0.95)`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+renderStarfield();
+let _starResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(_starResizeTimer);
+  _starResizeTimer = setTimeout(renderStarfield, 220);
+});
+
+</script>
+</body>
+
+</html>
